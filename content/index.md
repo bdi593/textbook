@@ -56,7 +56,7 @@ By the end of this course, you will be able to:
 
 ## Setup
 
-All notebooks run with the Python packages listed in `requirements.txt` at the root of the textbook repository. Create a virtual environment with Python 3.13, then install the packages once:
+All notebooks run with the Python packages listed in `requirements.txt` at the root of the textbook repository. Create a virtual environment with Python 3.14, then install the packages once:
 
 ```bash
 python -m pip install -r requirements.txt

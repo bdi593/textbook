@@ -34,7 +34,7 @@ By the end of this case study you should be able to:
 
 ## 📊 Dataset
 
-The notebook uses Inside Airbnb's detailed listings file (`listings.csv.gz`) for Barcelona from the **snapshot dated 17 September 2026**: 15,236 listings and 90 columns. A copy is saved in this case study's `data/` folder, because Inside Airbnb keeps only about the last 12 months of snapshots online.
+The notebook uses Inside Airbnb's detailed listings file (`listings.csv.gz`) for Barcelona from the **snapshot dated 17 September 2026**: 15,236 listings and 90 columns. The notebook downloads it once and keeps a local copy in this case study's `data/` folder. That folder is not committed to the repository (see the source note below). Inside Airbnb keeps only about the last 12 months of snapshots online, so this snapshot should stay downloadable until about September 2027.
 
 The cleaned output, `cleaned-output.csv`, has one row per listing and these columns:
 

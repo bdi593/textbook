@@ -60,7 +60,7 @@ textbook/
 
 Each case study folder typically contains:
 - A `case-overview.md` introducing the business problem and dataset
-- One or more teaching notebooks (`.ipynb`) with hands-on exercises
+- One or more teaching notebooks (`.ipynb`) that walk through the analysis
 
 ---
 
@@ -70,7 +70,7 @@ This project uses **[Jupyter Book v2](https://jupyterbook.org)** with **[MyST Ma
 
 ### Python environment
 
-All notebooks run with the packages pinned in `requirements.txt` (tested with Python 3.13):
+All notebooks run with the packages pinned in `requirements.txt` (tested with Python 3.14):
 
 ```bash
 python -m pip install -r requirements.txt

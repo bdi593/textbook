@@ -1,7 +1,7 @@
 # 🏡 Campustown Zillow Listings
 
 This is the final case study for BDI 199/593. It pulls together every major
-skill we have practiced this term - exploratory data analysis, business
+skill practiced in this course - exploratory data analysis, business
 visualization, predictive modeling, model evaluation, NLP feature engineering,
 and time-aware analysis - on a single, realistic dataset of single-family home
 listings from sixteen U.S. campus towns.
@@ -72,9 +72,9 @@ rents single-family homes in university-anchored markets across the United
 States. QCP currently operates in sixteen campus towns and is planning a
 $25 million capital deployment over the next eighteen months.
 
-The Head of Acquisitions has handed you a Zillow data extract covering every
-single-family listing the firm's data vendor could find in those sixteen
-markets. Your charter is broad and explicitly analytical:
+The Head of Acquisitions has handed you a Zillow data extract of the
+single-family homes that sold in those sixteen markets over the last three
+years. Your charter is broad and explicitly analytical:
 
 > "Help us understand these markets, build a tool that estimates a fair price
 > for any single-family home in our footprint, and tell us where the best
@@ -147,7 +147,7 @@ file it needs.
 | ------------------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `property_id`                  | int    | Stable Zillow identifier for the property (joins to price history).                                                                                                  |
 | `date_posted`                  | string | Date the listing was most recently posted on Zillow (ISO `YYYY-MM-DD`).                                                                                              |
-| `days_on_zillow`               | float  | Days between the most recent posting and the date the data was scraped. Not a reliable liquidity signal (see Part 1); Part 3 derives a cleaner days-to-sale measure. |
+| `days_on_zillow`               | float  | Zillow's days-on-site count. Its reference date is unclear and varies by row, so it is not a reliable liquidity signal (see Part 1); Part 3 derives a cleaner days-to-sale measure. |
 | `price`                        | int    | Most recent sold price in USD, despite the name. Equals `last_sold_price` for about 98% of listings; for the rest (mostly homes back on the market) it is the latest asking price. See Part 1. |
 | `last_sold_price`              | int    | Price of the most recent recorded sale, in USD.                                                                                                                      |
 | `description`                  | string | Free-text marketing description written by the listing agent.                                                                                                        |
@@ -191,8 +191,11 @@ homes have been listed and sold more than once.
 The data comes from [Zillow](https://www.zillow.com/): property details and
 price-history events for single-family homes in the sixteen campus towns. The
 repository does not record how the extract was collected; the latest
-price-history event is dated March 2026. Check the source page for terms of
-use.
+price-history event is dated March 2026. Almost every property (35,934 of
+35,940) has its most recent sale between March 2023 and March 2026, so the file
+describes recent sales, not the homes for sale today. Prices and market
+conditions may have changed since the extract was taken in spring 2026. Check
+the source page for terms of use.
 
 ## 📚 Notebooks in This Case Study
 

@@ -27,7 +27,7 @@ The table below maps analytical techniques to the business questions they addres
 | **Temporal Analysis**               | Aggregation by day of week and hour, heatmaps                | When do customers shop? Are there peak hours or days?                            |
 | **Product Performance Analysis**    | Value counts, ranked lists                                   | Which products, aisles, and departments are most popular?                        |
 | **Reorder / Loyalty Analysis**      | Reorder rate by product, aisle, department, and segment      | Which products and categories drive repeat purchases?                            |
-| **Customer Segmentation**           | Rule-based segments, RFM-style scoring, k-means clustering   | Which customer groups exist based on purchasing behaviour?                       |
+| **Customer Segmentation**           | Rule-based segments by order frequency, k-means clustering   | Which customer groups exist based on purchasing behaviour?                       |
 | **Market Basket Analysis**          | Co-occurrence counting, Apriori algorithm, association rules | Which products are frequently bought together? How can this drive cross-selling? |
 | **Cart Behaviour Analysis**         | Add-to-cart position, basket size distribution               | How do customers build their carts? What is bought first vs. last?               |
 | **Predictive Modelling** \*         | Logistic regression, gradient boosting, neural networks      | Can we predict whether a customer will reorder a specific product?               |
@@ -230,7 +230,7 @@ Complete all questions in a single Jupyter notebook. For each question, include:
 
 **B3.** The `add_to_cart_order` column records where in the shopping session each item was added. Compute the average cart position for each department. Which departments are added first, and which are added last? Propose a hypothesis about customer shopping intent that explains this ordering.
 
-**B4.** Select any one department and perform a deep-dive: show its top 10 products, its reorder rate trend, and its peak ordering hours. Write a brief profile of the "typical buyer" in this department.
+**B4.** Select any one department and perform a deep-dive: show its top 10 products, its reorder rate (overall and by hour of day), and its peak ordering hours. Write a brief profile of the "typical buyer" in this department.
 
 ---
 
