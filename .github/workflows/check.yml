@@ -14,16 +14,16 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.13'
+          python-version: '3.14'
       - name: Check notebooks (size, saved errors, local paths)
         run: python .github/scripts/check_notebooks.py
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 24.x
       - name: Install Jupyter Book (via myst)
-        run: npm install -g jupyter-book@2.1.7
+        run: npm install -g jupyter-book@2.2.0
       - name: Build HTML Assets
         run: jupyter-book build --html

@@ -39,7 +39,7 @@ Your team has identified several key challenges:
 
 - **Declining visibility on Amazon**: MAC foundation products are not consistently appearing in top "Best Selling" positions
 - **Price competition**: Lower-priced foundation brands with strong reviews are outperforming premium offerings
-- **Shifting preferences**: Younger consumers favor attributes like "lightweight", "natural finish", "hydrating", and "skin-first" formulations
+- **Shifting preferences**: Younger consumers favor attributes like "lightweight", "skin tint", "natural finish", "hydrating", and "dewy" formulations
 - **Review-driven purchasing**: Foundation products with high ratings and thousands of reviews dominate conversion
 - **Brand perception gap**: MAC is seen as professional and high-quality, but not always as trendy or accessible in everyday foundation use
 

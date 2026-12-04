@@ -141,6 +141,5 @@ Both data files are listed in the repository's `.gitignore`, so they are not com
 - IBM Research: [Synthesizing Credit Card Transactions](https://arxiv.org/abs/1910.03033)
 - Polars: [User Guide](https://docs.pola.rs/)
 - DuckDB: [Documentation](https://duckdb.org/docs/)
-- Visa Risk: [Public materials on real-time fraud scoring](https://usa.visa.com/about-visa/visa-fraud-detection.html)
 
 :::

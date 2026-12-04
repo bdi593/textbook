@@ -160,7 +160,7 @@ Transformers enabled modern language models such as:
 - BERT
 - GPT
 - T5
-- LLaMA
+- Llama
 
 These models power many modern NLP applications, including chatbots, summarization systems, and search engines.
 
@@ -347,16 +347,19 @@ Example using a pretrained sentiment analysis model:
 :::{note} Not part of the course environment
 
 `transformers` is not in `requirements.txt`, and the first call to
-`pipeline` downloads a pretrained model. Install `transformers` separately
-if you want to try this example. The notebooks in this chapter do not need
-it.
+`pipeline` downloads a pretrained model. To try this example, install it
+with PyTorch: `python -m pip install "transformers[torch]"`. The notebooks in
+this chapter do not need it.
 
 :::
 
 ```python
 from transformers import pipeline
 
-classifier = pipeline("sentiment-analysis")
+classifier = pipeline(
+    "sentiment-analysis",
+    model="distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+)
 result = classifier("I love learning about natural language processing.")
 print(result)
 ```
@@ -369,8 +372,8 @@ The output looks like this:
 
 **Advantages of Hugging Face:**
 
-- Access to thousands of pretrained models
-- Easy integration with PyTorch or TensorFlow
+- Access to millions of pretrained models on the Hugging Face Hub
+- Built on PyTorch, so models can be fine-tuned on your own data
 - Rapid prototyping of NLP systems
 
 Many organizations use Hugging Face to build production NLP pipelines.
@@ -379,15 +382,19 @@ Many organizations use Hugging Face to build production NLP pipelines.
 
 ### Large Language Models (LLMs) and NLP
 
-Large Language Models (LLMs) represent the latest major advancement in NLP.
+Large Language Models (LLMs) are the most visible development in NLP since
+the early 2020s.
 
 Examples include:
 
-- GPT models
-- LLaMA
-- Claude
+- GPT models (OpenAI)
+- Llama (Meta)
+- Claude (Anthropic)
+- Gemini (Google)
 
-These models are trained on massive datasets containing billions or trillions of tokens.
+These models are trained on massive datasets, often trillions of tokens. The
+LLMs most people use are instruction-tuned chat models, and newer ones can
+reason step by step and call tools, which lets them act as agents.
 
 ---
 
@@ -408,6 +415,8 @@ Capabilities include:
 The **NLP in Business** notebook walks through short demos of NLP in
 finance, accounting, marketing, and HR. The **Preprocessing** notebook
 applies the cleaning steps described on this page to a short earnings-call
-excerpt.
+excerpt. To see an LLM at work on business text, continue with the
+[Financial Data Analysis with LLMs](../financial-data-with-llms/case-overview.md)
+case study.
 
 :::

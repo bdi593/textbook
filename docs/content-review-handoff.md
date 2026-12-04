@@ -2,6 +2,19 @@
 
 This document hands a content review of this repository to a coding agent. It lists what is wrong, where, how sure the reviewers are, and what a fix should look like. It was written on 2026-11-13 against commit `d3feeab` on `main`.
 
+## Status (2026-12-04)
+
+A follow-up review checked the book for content that had gone out of date by December 2026 and re-ran the notebooks in an updated environment.
+
+- **Environment.** `requirements.txt` now targets Python 3.14 (3.13 left bugfix support on 2026-10-01) with current pins, including `edgartools` 6.5.0, `polars` 2.2.0, `duckdb` 2.0.1, `plotly` 7.2.0, and `openai` 3.63.0. The workflows use the Node 24 majors of the GitHub actions (the Node 20 runtime was removed from Actions in September 2026), Node 24 LTS, and `jupyter-book` 2.2.0.
+- **Dated content.** The financial-data chapter covers `edgartools` 6, Apple's newer fiscal 2026 10-K, current OpenRouter prices, the renamed Arena leaderboard, the archived Open LLM Leaderboard, and the announced `gpt-5.4-nano` shutdown. The NLP overview covers `transformers` 5 (PyTorch only). Other pages were updated for Plotly 7 (`scatter_mapbox` removed), Polars 2 (`pl.String`, streaming `collect()`), pandas 3 strings, Amazon Fraud Detector closing to new customers, and Cotality (formerly CoreLogic).
+- **Review fixes.** A fresh read of every chapter corrected prose that did not match its output or overstated what the data shows, mostly in Campustown (sold-homes framing, `days_on_zillow`, amenity phrases with hyphens), Walmart, the Australian rental market, Kickstarter, data job postings, CU Zillow, and Instacart.
+- **Notebooks.** Every notebook was re-run top to bottom except `analyze-credit-card-transactions-with-polars.ipynb` (needs the 2.3 GB Kaggle CSV) and `analyze-filings-with-llm.ipynb` (needs the instructor's API key). Their markdown was updated, and their saved outputs still show the older package versions.
+
+Still open, in addition to the items in the November status below (the Airbnb snapshot should stay online until about September 2027):
+
+- `gpt-5.4-nano`, which appears only as a price comparison in the LLM notebook, shuts down on 2027-04-01. Drop it from the table at the next run of that notebook.
+
 ## Status (2026-11-13)
 
 The tasks below were implemented in [bdi593/textbook#13](https://github.com/bdi593/textbook/pull/13), one commit per chapter. Every notebook was re-run top to bottom in the environment pinned in `requirements.txt`, and `.github/scripts/check_notebooks.py` passes. The instructor's answers to section 6:

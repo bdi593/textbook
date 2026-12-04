@@ -4,6 +4,7 @@
 - By [Jeremy Stanley](https://medium.com/@jeremy.stanley?source=post_page---byline--d40d29ead6f2---------------------------------------)
 - Published on May 3, 2017
 - This is a copy of the [original blog post](https://tech.instacart.com/3-million-instacart-orders-open-sourced-d40d29ead6f2) published at the time of the dataset's release.
+- Editor's note: the post describes Instacart in 2017, so "currently" below means 2017. The original citation at the end also included an "Accessed from" link to Instacart's dataset page, which no longer loads and is left out here. See [Source and Licence](#instacart-source) for the full citation and the mirror used in this book.
 
 Curious about the food Americans eat? Look no further.
 

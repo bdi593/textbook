@@ -58,7 +58,7 @@ You are expected to structure your analysis around the following:
 
 #### 🏙️ 1. Market Overview
 
-- How do prices and inventory differ across Champaign, Urbana, and Savoy?
+- How do prices and sales volume differ across Champaign, Urbana, and Savoy?
 
 #### 💰 2. Pricing Drivers
 

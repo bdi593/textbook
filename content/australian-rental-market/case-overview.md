@@ -26,6 +26,8 @@ A national property analytics firm wants to develop a data-driven rental pricing
 - Support investment decision-making
 - Benchmark agency competitiveness
 
+The notebooks in this case study build the first piece, a rent-prediction model. The other goals are natural extensions of it.
+
 They have obtained a cleaned dataset of 6,700+ rental listings across all eight Australian states and territories, including geospatial coordinates and detailed property descriptions.
 
 ### Objective
@@ -116,7 +118,7 @@ This multi-modal structure allows for:
 - Regression modeling
 - Geospatial modeling
 - NLP feature extraction
-- Market segmentation analysis
+- Market segmentation analysis (an extension; the notebooks cover the first three)
 
 ### Source and Licence
 

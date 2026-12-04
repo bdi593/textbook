@@ -156,8 +156,8 @@ Then run the Python example in a notebook or script.
 
 - L. Wilkinson, "The Grammar of Graphics" (book): the foundational text.
 - Hadley Wickham, ggplot2 documentation: https://ggplot2.tidyverse.org
-- Plotnine documentation: https://plotnine.readthedocs.io
-- Tidyverse/ggplot2 cheatsheets and examples: https://www.rstudio.com/resources/cheatsheets/
+- Plotnine documentation: https://plotnine.org
+- Posit (formerly RStudio) cheatsheets, including ggplot2: https://posit.co/resources/cheatsheets/
 
 ---
 

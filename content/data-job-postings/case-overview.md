@@ -3,7 +3,7 @@
 In this case, we will use a real-world job postings dataset focused on data science and analytics roles. Luke Barousse collected the postings from 2023 with a bot that scraped Google job search results, which come from many job boards.
 
 ```{image} images/undraw_searching-everywhere_tffi.svg
-:alt: Searching Everwhere - Undraw
+:alt: Searching Everywhere - Undraw
 :width: 360px
 :align: center
 ```
@@ -12,7 +12,7 @@ In this case, we will use a real-world job postings dataset focused on data scie
 
 ## 💼 Business Context
 
-The market for data and analytics talent has matured rapidly over the last few years. Roles that barely existed a decade ago, such as _data engineer_, _machine learning engineer_, and _analytics engineer_, now appear in tens of thousands of postings each month. For job seekers, recruiters, hiring managers, and educators, this creates several questions:
+The market for data and analytics talent has matured rapidly over the last few years. Roles that barely existed a decade before, such as _data engineer_, _machine learning engineer_, and _analytics engineer_, appeared in tens of thousands of job postings each month in 2023, the year this dataset covers. For job seekers, recruiters, hiring managers, and educators, this creates several questions:
 
 - **Job seekers** want to know which titles are growing, which skills get the strongest premium, and how compensation differs by location and industry.
 - **Recruiters and hiring managers** need to benchmark salary ranges, identify in-demand skills, and decide where to focus sourcing efforts.
@@ -36,7 +36,7 @@ By the end of this case study you should be able to:
 
 We have already covered common preprocessing steps for tabular data in the previous chapters, but this dataset also includes list-like or dictionary-like string columns that require additional parsing and transformation.
 
-For example, the `job_skills` column contains a string representation of a list of skills extracted from the job posting using NLP techniques.
+For example, the `job_skills` column contains a string representation of a list of skills extracted from the job posting text.
 
 Additionally, the `job_type_skills` contain a Python dictionary-like string that map skill types (e.g., 'cloud', 'libraries') to sets of skills.
 

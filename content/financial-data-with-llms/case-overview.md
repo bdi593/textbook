@@ -42,7 +42,7 @@ A typical 10-K is divided into four parts and roughly 15 numbered "items." The m
 
 ### The `edgartools` library
 
-[`edgartools`](https://github.com/dgunning/edgartools) is a Python library that wraps the SEC's public EDGAR endpoints and gives you a clean, pandas-friendly way to look up companies, list their filings, and parse the contents of common forms (including 10-K, 10-Q, 8-K, and XBRL financial statements). The course's `requirements.txt` pins an exact 5.x version of `edgartools` so that example code in the notebooks continues to behave the same way even if a future release changes the API.
+[`edgartools`](https://github.com/dgunning/edgartools) is a Python library that wraps the SEC's public EDGAR endpoints and gives you a clean, pandas-friendly way to look up companies, list their filings, and parse the contents of common forms (including 10-K, 10-Q, 8-K, and XBRL financial statements). The course's `requirements.txt` pins an exact 6.x version of `edgartools` (version 6.0 was released in November 2026) so that example code in the notebooks continues to behave the same way even if a future release changes the API.
 
 :::{important} Set your SEC user agent
 
@@ -89,7 +89,7 @@ LLM API pricing is almost always per token, where a _token_ is roughly ¾ of an 
 - **Input price** is what you pay per million input tokens (your prompt, system messages, and any context you supply).
 - **Output price** is what you pay per million output tokens (the model's generated response).
 
-Output tokens cost more than input tokens because generation is the costly step. How much more depends on the model. On OpenRouter's price list (checked on 2026-11-13), output commonly costs about 3× to 5× as much as input, and for `gpt-6-luna`, the model used in this chapter, it costs 5× as much. Always check the current numbers on your provider's own pricing page.
+Output tokens cost more than input tokens because generation is the costly step. How much more depends on the model. On OpenRouter's price list (checked on 2026-12-04), output commonly costs about 3× to 5× as much as input, and for `gpt-6-luna`, the model used in this chapter, it costs 5× as much. Always check the current numbers on your provider's own pricing page.
 
 ```text
 Cost ≈ (input_tokens  / 1,000,000) × input_price
@@ -98,7 +98,7 @@ Cost ≈ (input_tokens  / 1,000,000) × input_price
 
 A few important points to internalize:
 
-1. **Smaller models are dramatically cheaper.** A "nano" or "mini" model can be several times to more than 100× cheaper than a larger model from the same vendor for the same workload. On OpenRouter's list (checked on 2026-11-13), `gpt-6-luna` costs one twentieth as much per token as `gpt-6-sol`, and one hundredth as much as `gpt-6-astra`. For routine analytics tasks like classification, extraction, summarization, and reformatting, small models are usually more than good enough.
+1. **Smaller models are dramatically cheaper.** A "nano" or "mini" model can be several times to about 100× cheaper than a larger model from the same vendor for the same workload. On OpenRouter's list (checked on 2026-12-04), `gpt-6-luna` costs one twentieth as much per token as `gpt-6.2-sol`, and one eightieth as much as `gpt-6.2-astra`, the newest and largest model in the GPT-6 family. For routine analytics tasks like classification, extraction, summarization, and reformatting, small models are usually more than good enough.
 2. **Prompts add up.** If you stuff an entire 10-K into the prompt for every question, you pay for those input tokens _every single call_. Caching, chunking, and re-using extracted intermediate results matter.
 3. **Structured output (JSON schemas) costs the same** as free-text output token-for-token, but it usually _reduces_ downstream parsing/clean-up work and can shorten your output by removing chit-chat.
 4. **Free tiers exist** but are rate-limited and not guaranteed; do not depend on them for production.
@@ -115,8 +115,8 @@ There are far too many LLMs released each month to evaluate by hand. Analysts an
 
 - **Provider pricing pages.** Always your first stop. OpenAI, Anthropic, Google, and OpenRouter all publish per-model pricing tables.
 - **[Artificial Analysis](https://artificialanalysis.ai/)** offers independent benchmarks of cost, latency (tokens/sec), and quality across most commercial models. Excellent for "is this model fast and cheap enough for my use case?" questions.
-- **[LMArena (formerly Chatbot Arena)](https://lmarena.ai/leaderboard)**: a crowdsourced human-preference leaderboard where users blind-vote between two model responses.
-- **[Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard)** provides academic benchmarks (MMLU, GSM8K, HellaSwag, etc.) for open-weight models.
+- **[Arena (formerly LMArena and Chatbot Arena)](https://arena.ai/leaderboard)**: a crowdsourced human-preference leaderboard where users blind-vote between two model responses.
+- **[Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard)** compared open-weight models on academic benchmarks. It is archived and no longer adds new models, so it is useful only for older open models.
 - **[OpenRouter rankings](https://openrouter.ai/rankings)**: real-world usage data showing which models developers actually pay for and on which workloads.
 - **Domain-specific benchmarks**: for finance specifically, look at FinanceBench, FinQA, and the [Vals AI Legal/Finance leaderboards](https://www.vals.ai/).
 
@@ -138,7 +138,7 @@ Public benchmarks tell you which models tend to be good _on average_. They do no
 By the end of this case study you should be able to:
 
 1. Explain what EDGAR is, what a 10-K filing is, and what kinds of business questions can be answered from SEC filings.
-2. Use `edgartools` (v5.x) to look up a public company by ticker, list its filings, fetch a specific 10-K, pull named sections (e.g., _Business_, _Risk Factors_, _MD&A_), and read its XBRL income statement as a table.
+2. Use `edgartools` (v6.x) to look up a public company by ticker, list its filings, fetch a specific 10-K, pull named sections (e.g., _Business_, _Risk Factors_, _MD&A_), and read its XBRL income statement as a table.
 3. Configure the `openai` Python client to talk to either OpenAI directly _or_ an OpenAI-compatible provider such as OpenRouter, by changing only `api_key` and `base_url`.
 4. Send chat-completion requests with both free-text and structured JSON-schema response formats.
 5. Apply small, low-cost models (e.g., `gpt-6-luna`) to realistic financial-text tasks such as summarization, sentiment scoring, risk classification, and entity extraction.
@@ -147,7 +147,7 @@ By the end of this case study you should be able to:
 
 ## 📦 Data
 
-The data for this case study is a company's 10-K filing, downloaded from SEC EDGAR with `edgartools`. The notebooks use Apple's fiscal 2025 10-K (accession number `0000320193-25-000079`, filed 2025-10-31), pinned so that the outputs in the book do not change when Apple files a new report. You can switch to another company or to the most recent filing by changing two settings in the first notebook.
+The data for this case study is a company's 10-K filing, downloaded from SEC EDGAR with `edgartools`. The notebooks use Apple's fiscal 2025 10-K (accession number `0000320193-25-000079`, filed 2025-10-31), pinned so that the outputs in the book do not change when Apple files a new report. Apple has since filed its fiscal 2026 10-K (`0000320193-26-000026`, filed 2026-11-03); the book keeps the 2025 report so that the LLM outputs in the second notebook match the text they were run on. You can switch to another company or to the most recent filing by changing two settings in the first notebook.
 
 The first notebook writes these files to an `extracted/` folder, which the second notebook reads:
 
