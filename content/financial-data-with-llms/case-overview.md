@@ -54,7 +54,7 @@ The SEC asks every automated request to declare who is making it, with a name an
 
 A Large Language Model (LLM) API is a hosted service that lets your code send a prompt to a model and receive a generated response. Instead of running a 70-billion-parameter model on your own laptop, you make an HTTPS request to a provider that hosts the model on GPUs and pay per token consumed.
 
-The dominant API surface is the one introduced by OpenAI. It is so widely adopted that most other providers - Anthropic (via compatibility layers), Google, Mistral, DeepSeek, Together, Groq, Fireworks, and aggregators like OpenRouter - expose endpoints that accept the same request shape. This is what people mean when they say a provider supports "OpenAI-compatible syntax".
+The dominant API surface is the one introduced by OpenAI. It is so widely adopted that most other providers - Anthropic (via compatibility layers), Google, Mistral, DeepSeek, Together, Groq, Fireworks, and aggregators like OpenRouter - expose endpoints that accept the same request shape. This is what people mean when they say a provider supports "OpenAI-compatible syntax". The shared shape is OpenAI's _Chat Completions_ API (`client.chat.completions.create`), which this chapter uses. OpenAI now recommends its newer _Responses_ API (`client.responses.create`) for new projects on its own platform, but Chat Completions is still supported and is the shape that OpenAI-compatible providers have in common.
 
 ### Why the OpenAI Python package works for many providers
 
@@ -70,7 +70,7 @@ By default, the SDK points at `https://api.openai.com/v1`. If you change `base_u
 | OpenAI       | `https://api.openai.com/v1`             | ✅ Native                |
 | OpenRouter   | `https://openrouter.ai/api/v1`          | ✅ OpenAI-compatible     |
 | Groq         | `https://api.groq.com/openai/v1`        | ✅ OpenAI-compatible     |
-| Together AI  | `https://api.together.xyz/v1`           | ✅ OpenAI-compatible     |
+| Together AI  | `https://api.together.ai/v1`            | ✅ OpenAI-compatible     |
 | Fireworks AI | `https://api.fireworks.ai/inference/v1` | ✅ OpenAI-compatible     |
 | DeepSeek     | `https://api.deepseek.com/v1`           | ✅ OpenAI-compatible     |
 
@@ -89,7 +89,7 @@ LLM API pricing is almost always per token, where a _token_ is roughly ¾ of an 
 - **Input price** is what you pay per million input tokens (your prompt, system messages, and any context you supply).
 - **Output price** is what you pay per million output tokens (the model's generated response).
 
-Output tokens cost more than input tokens because generation is the costly step. How much more depends on the model. On OpenRouter's price list (checked on 2026-12-04), output commonly costs about 3× to 5× as much as input, and for `gpt-6-luna`, the model used in this chapter, it costs 5× as much. Always check the current numbers on your provider's own pricing page.
+Output tokens cost more than input tokens because generation is the costly step. How much more depends on the model. On OpenRouter's price list (checked on 2026-12-18), output commonly costs about 3× to 5× as much as input, and for `gpt-6-luna`, the model used in this chapter, it costs 5× as much. Always check the current numbers on your provider's own pricing page.
 
 ```text
 Cost ≈ (input_tokens  / 1,000,000) × input_price
@@ -98,14 +98,14 @@ Cost ≈ (input_tokens  / 1,000,000) × input_price
 
 A few important points to internalize:
 
-1. **Smaller models are dramatically cheaper.** A "nano" or "mini" model can be several times to about 100× cheaper than a larger model from the same vendor for the same workload. On OpenRouter's list (checked on 2026-12-04), `gpt-6-luna` costs one twentieth as much per token as `gpt-6.2-sol`, and one eightieth as much as `gpt-6.2-astra`, the newest and largest model in the GPT-6 family. For routine analytics tasks like classification, extraction, summarization, and reformatting, small models are usually more than good enough.
+1. **Smaller models are dramatically cheaper.** A "nano" or "mini" model can be several times to about 100× cheaper than a larger model from the same vendor for the same workload. On OpenRouter's list (checked on 2026-12-18), `gpt-6-luna` costs one twentieth as much per token as `gpt-6.2-sol`, and one eightieth as much as `gpt-6.3-astra`, the newest and largest model in the GPT-6 family. For routine analytics tasks like classification, extraction, summarization, and reformatting, small models are usually more than good enough.
 2. **Prompts add up.** If you stuff an entire 10-K into the prompt for every question, you pay for those input tokens _every single call_. Caching, chunking, and re-using extracted intermediate results matter.
 3. **Structured output (JSON schemas) costs the same** as free-text output token-for-token, but it usually _reduces_ downstream parsing/clean-up work and can shorten your output by removing chit-chat.
 4. **Free tiers exist** but are rate-limited and not guaranteed; do not depend on them for production.
 
 :::{tip} Estimate before you spend
 
-Most providers expose a token counter (or you can use [`tiktoken`](https://github.com/openai/tiktoken) locally for OpenAI models). Always estimate prompt size before running a loop over 1,000 documents. A back-of-the-envelope calculation can save you from a surprise bill.
+Most providers expose a token counter, and every response reports the tokens it used. For OpenAI models up to GPT-5 you can also count tokens locally with [`tiktoken`](https://github.com/openai/tiktoken); version 0.14 does not recognize the GPT-6 model names. Always estimate prompt size before running a loop over 1,000 documents. A back-of-the-envelope calculation can save you from a surprise bill.
 
 :::
 

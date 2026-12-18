@@ -2,6 +2,27 @@
 
 This document hands a content review of this repository to a coding agent. It lists what is wrong, where, how sure the reviewers are, and what a fix should look like. It was written on 2026-11-13 against commit `d3feeab` on `main`.
 
+## Status (2026-12-18)
+
+A third pass updated the pinned packages and re-ran every notebook.
+
+- **Environment.** `requirements.txt` now pins `scikit-learn` 1.10.0, `spacy` 3.8.21, `edgartools` 6.7.0, and `openai` 3.73.0; every other pin, the spaCy model (3.8.0), the GitHub Actions majors, and `jupyter-book` 2.2.0 were already the latest releases. The book still targets Python 3.14 (outputs come from 3.14.6). Every pin also has wheels for Python 3.15 on Linux, Windows, and Apple-silicon macOS, so moving to 3.15 is possible.
+- **Version cells.** Every notebook now prints the Python and package versions its outputs came from, in a cell right after its imports. `AGENTS.md` describes the cell, and `check_notebooks.py` fails when a notebook lacks it and warns when a printed version differs from `requirements.txt`. The older ad-hoc `__version__` prints were removed.
+- **Notebooks.** All 30 notebooks were re-run, including the two skipped in December: the Polars credit-card notebook (with the Kaggle CSV) and the LLM notebook (with the instructor's OpenAI key). The new packages changed no reported numbers.
+- **Review fixes.** A fresh read of every chapter found these out-of-date items:
+  - Plotly 7's `scatter_map` no longer centers on the data when `zoom` is set, so the Australian rental and CU Zillow maps opened at latitude 0, longitude 0. Both now pass `center=`.
+  - DuckDB 2.0 can serve a database over its Quack protocol, so the DuckDB introduction no longer says DuckDB has no server mode. Its `INSTALL`/`LOAD` statements use `duckdb.execute()`.
+  - XGBoost has turned on `enable_categorical` by default since 3.3; the Amazon and Kickstarter notebooks now say so.
+  - In 2022 Uber replaced its XGBoost arrival-time models with DeepETA; the Amazon notes now say so.
+  - In the LLM overview:
+    - Together's base URL is now `api.together.ai`.
+    - tiktoken 0.14 does not recognize GPT-6 model names.
+    - OpenAI recommends the Responses API for new projects.
+  - Kickstarter's staff picks are now called "Projects We Love".
+  - Posit's cheatsheets moved to a new URL.
+  - The EDGAR notebook labels the filing index URL as an index page.
+- **LLM chapter.** `gpt-5.4-nano` was dropped from the price table; `gpt-6-luna` prices were re-checked on OpenRouter (unchanged); the overview names `gpt-6.3-astra` as the newest GPT-6 model. In the new run the model dropped the ® and ™ marks that the filing puts after product names, so the evidence-quote check now ignores them. Sections 11.2 and 11.4 describe the new run.
+
 ## Status (2026-12-04)
 
 A follow-up review checked the book for content that had gone out of date by December 2026 and re-ran the notebooks in an updated environment.

@@ -15,19 +15,19 @@ plotly==7.2.0
 plotnine==0.15.9
 
 # Modeling
-scikit-learn==1.9.1
+scikit-learn==1.10.0
 scipy==1.18.1
 statsmodels==0.15.0  # used by Plotly trendline="ols"
 xgboost==3.4.1
 mlxtend==0.25.0
 
 # Natural language processing
-spacy==3.8.18
+spacy==3.8.21
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 
 # SEC filings and LLM APIs (financial-data-with-llms chapter)
-edgartools==6.5.0
-openai==3.63.0
+edgartools==6.7.0
+openai==3.73.0
 
 # Running notebooks (use JupyterLab, VS Code, or any Jupyter front end)
 ipykernel==7.4.0
