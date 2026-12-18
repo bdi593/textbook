@@ -54,7 +54,7 @@ The preprocessing notebook keeps these 15 of the 42 raw columns.
 | `state_changed_at` | Time of the last change of `state`, as a Unix timestamp (seconds).                                             |
 | `country`          | Country code of the project.                                                                                   |
 | `currency`         | Currency of the campaign.                                                                                      |
-| `staff_pick`       | Whether the project was selected as a staff pick by Kickstarter.                                               |
+| `staff_pick`       | Whether the project was selected as a staff pick by Kickstarter (now called "Projects We Love").                |
 | `spotlight`        | Boolean flag. In this sample it matches the outcome exactly, so it is a label, not a feature.                  |
 | `category`         | JSON string with the category name and its parent category.                                                    |
 | `video`            | JSON string with details of the pitch video, or null if there is no video.                                     |

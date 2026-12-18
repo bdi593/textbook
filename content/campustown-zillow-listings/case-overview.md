@@ -249,7 +249,7 @@ You will hand in two artifacts for the final case study:
    the QCP Investment Committee. The deck must:
    - be fewer than 30 slides,
    - include several of your own Plotly visualizations (exported as static
-     images is fine), and
+     images is fine: the camera icon in a chart's toolbar downloads a PNG), and
    - lead with business implications, not with code.
 
 :::{tip} You are encouraged to use AI tools

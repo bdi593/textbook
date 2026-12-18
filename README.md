@@ -84,11 +84,11 @@ jupyter-book build --html
 
 > **Note**: The build requires access to the MyST template API. In restricted network environments, the build may fail if the API cannot be reached.
 
-Notebooks are not executed during the build. The published pages show the outputs saved in each notebook, so re-run a notebook top to bottom before committing changes to it.
+Notebooks are not executed during the build. The published pages show the outputs saved in each notebook, so re-run a notebook top to bottom before committing changes to it. Every notebook has a cell near the top that prints the Python and package versions its outputs came from (see `AGENTS.md`).
 
 ### Checks
 
-Every pull request runs `.github/workflows/check.yml`, which builds the book and runs `.github/scripts/check_notebooks.py`. The script fails if a notebook is larger than 5 MB, contains a saved error, or shows a local file path in its outputs. Run it locally with:
+Every pull request runs `.github/workflows/check.yml`, which builds the book and runs `.github/scripts/check_notebooks.py`. The script fails if a notebook is larger than 5 MB, contains a saved error, shows a local file path in its outputs, or does not print the Python and package versions it ran with. It also warns when a notebook's printed versions differ from `requirements.txt`, which means its outputs are stale. Run it locally with:
 
 ```bash
 python .github/scripts/check_notebooks.py

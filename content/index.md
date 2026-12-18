@@ -62,4 +62,6 @@ All notebooks run with the Python packages listed in `requirements.txt` at the r
 python -m pip install -r requirements.txt
 ```
 
+Each notebook prints the Python and package versions its outputs came from, in a cell near the top. If your versions differ, some numbers may differ slightly from the ones shown in the book.
+
 Most notebooks download their data from a public URL when they run. Each case overview explains where its data comes from and any extra setup it needs, such as an API key for the LLM chapter.

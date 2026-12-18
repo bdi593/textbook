@@ -65,6 +65,19 @@ The standard validation command is `jupyter-book build --html` from the reposito
 ## Notebook guidance
 
 - Re-run a notebook top to bottom in the pinned environment before committing it. The book build does not execute notebooks, so the saved outputs are what readers see.
+- Every notebook states the Python and package versions its outputs came from. Right after the setup (imports) cell, add a markdown cell and a code cell like the ones below, and list every package from `requirements.txt` that the notebook imports or relies on: for example, `pyarrow` for `pd.read_parquet()` or `.to_pandas()`, `statsmodels` for `trendline="ols"`, and `en_core_web_sm` for `spacy.load()`. Print versions only in this cell, not with ad-hoc `__version__` prints.
+
+  > The cell below prints the Python and package versions used to produce the outputs on this page. If you run the notebook with different versions, some numbers may differ slightly.
+
+  ```python
+  import sys
+  from importlib.metadata import version
+
+  print(f"{'Python':<16}{sys.version.split()[0]}")
+  for package in ["pandas", "numpy", "plotly", "scikit-learn", "xgboost"]:
+      print(f"{package:<16}{version(package)}")
+  ```
+
 - Every interpretation, takeaway, and summary cell must match the output it describes. Check them again after any re-run.
 - Do not commit saved errors, local file paths in outputs, or widget outputs.
 - Keep each notebook under 5 MB. Plotly histograms and box plots store every input row, so aggregate large data first (for example, `value_counts()` or `np.histogram()` followed by `px.bar()`).
