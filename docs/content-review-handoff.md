@@ -8,7 +8,11 @@ A third pass updated the pinned packages and re-ran every notebook.
 
 - **Environment.** `requirements.txt` now pins `scikit-learn` 1.10.0, `spacy` 3.8.21, `edgartools` 6.7.0, and `openai` 3.73.0; every other pin, the spaCy model (3.8.0), the GitHub Actions majors, and `jupyter-book` 2.2.0 were already the latest releases. The book still targets Python 3.14 (outputs come from 3.14.6). Every pin also has wheels for Python 3.15 on Linux, Windows, and Apple-silicon macOS, so moving to 3.15 is possible.
 - **Version cells.** Every notebook now prints the Python and package versions its outputs came from, in a cell right after its imports. `AGENTS.md` describes the cell, and `check_notebooks.py` fails when a notebook lacks it and warns when a printed version differs from `requirements.txt`. The older ad-hoc `__version__` prints were removed.
-- **Notebooks.** All 30 notebooks were re-run, including the two skipped in December: the Polars credit-card notebook (with the Kaggle CSV) and the LLM notebook (with the instructor's OpenAI key). The new packages changed no reported numbers.
+- **Notebooks.** All 30 notebooks were re-run, including the two skipped in December: the Polars credit-card notebook (with the Kaggle CSV) and the LLM notebook (with the instructor's OpenAI key). The new packages changed no number that the prose reports. Some outputs did change:
+  - Timings changed; the Polars notebook now says about 4 seconds.
+  - Row order changed in one DuckDB `SELECT DISTINCT`, which has no `ORDER BY`.
+  - Tied rows came out in a different order in the Instacart association rules and the data-jobs top-paying companies.
+  - The Walmart XGBoost MAE changed in its fifth decimal place.
 - **Review fixes.** A fresh read of every chapter found these out-of-date items:
   - Plotly 7's `scatter_map` no longer centers on the data when `zoom` is set, so the Australian rental and CU Zillow maps opened at latitude 0, longitude 0. Both now pass `center=`.
   - DuckDB 2.0 can serve a database over its Quack protocol, so the DuckDB introduction no longer says DuckDB has no server mode. Its `INSTALL`/`LOAD` statements use `duckdb.execute()`.
